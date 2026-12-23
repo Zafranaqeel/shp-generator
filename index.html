@@ -1,805 +1,499 @@
 <!DOCTYPE html>
 <html lang="id">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="#123c35" name="theme-color"/>
-  <title>
-   Pramuka SMAN 1 Lemahabang
-  </title>
-  <link href="Assets/logo.webp" rel="icon" type="image/webp"/>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>Pramuka SMAN 1 Lemahabang - Surat Hak Pakai</title>
+  <link rel="icon" href="Assets/logo.webp" type="image/webp">
+
   <style>
-   * { box-sizing: border-box; }
-
-body { margin: 0;font-family: Arial, sans-serif;background: #f3f5f2;color: #3c1f12; }
-button, input, select { font: inherit; }
-.topbar { background: #3c1f12; color: white; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
-.brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; }
-.brand-mark { width: 45px; height: 45px; object-fit: contain; }
-.brand span { display: flex; flex-direction: column; gap: 4px; }
-.brand small { font-size: 11px; opacity: .75; }
-.admin-link { color: white; text-decoration: none; font-size: 13px; }
-.shell { max-width: 1100px; margin: auto; padding: 45px 20px; }
-.hero { margin-bottom: 30px; }
-.eyebrow { font-size: 11px; letter-spacing: 3px; font-weight: bold; color: #744e3d; }
-.hero h1 { font-size: 48px; line-height: 1.05; margin: 12px 0; }
-.hero h1 em { color: #744e3d; }
-.hero p { color: #718078; line-height: 1.6; }
-.workspace { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
-.panel { background: white; border: 1px solid #e2e9e4; border-radius: 14px; padding: 25px; }
-.section-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 25px; }
-.step { background: #e6f0e9; color: #276347; padding: 12px; border-radius: 8px; font-weight: bold; }
-.section-heading h2 { font-size: 18px; margin: 0 0 5px; }
-.section-heading p { margin: 0; font-size: 12px; color: #89948e; }
-.field-label { display: block; font-weight: bold; font-size: 13px; margin: 18px 0 8px; }
-input, select { width: 100%; padding: 12px; border: 1px solid #dce4de; border-radius: 7px; background: white; color: #263c32; outline: none; }
-input:focus, select:focus { border-color: #367b5c; box-shadow: 0 0 0 3px #367b5c18; }
-.logo-preview { margin-top: 12px; width: 100%; height: 145px; border: 1px dashed #cbd8ce; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: #98a49d; font-size: 13px; overflow: hidden; }
-.logo-preview img { max-width: 90%; max-height: 125px; object-fit: contain; }
-.button { padding: 12px 18px; border: none; border-radius: 7px; cursor: pointer; font-weight: bold; }
-.button:disabled { opacity: .6; cursor: not-allowed; }
-.primary { background: #3c1f12; color: white; }
-.secondary { background: #e8eee9; color: #3c1f12; }
-.full { width: 100%; margin-top: 23px; }
-.number-note { margin-top: 18px; font-size: 12px; color: #7d8c82; }
-.dot { display: inline-block; width: 7px; height: 7px; background: #3c1f12; border-radius: 50%; margin-right: 6px; }
-
-/* =================================
-   2. PANEL PETUNJUK
-================================= */
-
-.guide-panel { padding: 28px; }
-.guide-icon { font-size: 30px; }
-.guide-panel h3 { margin-top: 12px; }
-.guide-panel ol { list-style: none; padding: 0; }
-.guide-panel li { display: flex; gap: 12px; align-items: center; margin: 18px 0; font-size: 13px; color: #617268; }
-.guide-panel li span { background: #e6f0e9; color: #3c1f12; padding: 8px 11px; border-radius: 50%; font-weight: bold; }
-.local-note { background: #f0f5f1; border-radius: 8px; padding: 15px; margin-top: 25px; font-size: 12px; }
-.local-note p { color: #738078; line-height: 1.5; margin-bottom: 0; }
-
-/* =================================
-   3. PREVIEW SURAT
-================================= */
-
-.hidden { display: none !important; }
-.preview-section { margin-top: 45px; }
-.preview-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; }
-.preview-toolbar h2 { font-size: 20px; }
-.paper { background: white; color: black; width: 148mm; min-height: 210mm; margin: auto; padding: 18mm 17mm; box-shadow: 0 4px 20px #00000010; font-family: "Times New Roman", serif; }
-/* Standarisasi seluruh isi surat: Times New Roman 12 pt */
-.paper, .paper * { font-family: "Times New Roman", Times, serif; font-size: 12pt; }
-.paper-logo-wrap { text-align: center; margin-bottom: 15px; }
-.paper-logo { max-width: 100px; max-height: 100px; object-fit: contain; }
-.paper h2 { text-align: center; font-size: 20px; text-decoration: underline; margin-bottom: 8px; }
-.paper-number { text-align: center; margin-top: 0; font-size: 14px; }
-.paper-body { margin-top: 40px; font-size: 15px; line-height: 1.8; }
-.identity-table { border-collapse: collapse; margin: 15px 0; font-size: 15px; }
-.identity-table td { padding: 3px 8px 3px 0; vertical-align: top; }
-.identity-table td:first-child { min-width: 115px; }
-.paper-closing { margin-top: 25px; }
-.signature-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 65px; text-align: center; font-size: 14px; align-items: start; }
-.signature-space { height: 65px; }
-.preview-actions { text-align: center; margin: 25px 0; }
-.preview-actions p { color: #78857d; font-size: 12px; }
-
-/* =================================
-   4. FOOTER
-================================= */
-
-footer { background: #3c1f12; color: white; padding: 22px 6%; font-size: 11px; letter-spacing: 2px; display: flex; justify-content: space-between; gap: 15px; }
-footer span { letter-spacing: 0; opacity: .7; }
-
-/* =================================
-   5. RESPONSIVE
-================================= */
-
-@media(max-width: 750px) {
-.workspace { grid-template-columns: 1fr; }
-.hero h1 { font-size: 38px; }
-.paper { width: 100%; min-height: auto; padding: 30px 20px; }
-.signature-grid { gap: 20px; }
-.topbar { padding: 14px 4%; }
-.admin-link { font-size: 11px; }
-}
-
-/* =================================
-   6. PENGATURAN CETAK
-================================= */
-
-@media print {
-@page { size: A5 portrait; margin: 12mm; }
-#printArea, #printArea * { font-family: "Times New Roman", Times, serif !important; font-size: 12pt !important; }
-body { background: white; }
-body * { visibility: hidden; }
-#printArea, #printArea * { visibility: visible; }
-#printArea { position: absolute; left: 0; top: 0; width: 100%; max-width: none; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
-}
-
-.logo-manager { margin-top: 25px; }
-.muted-text { font-size: 13px; color: #78857d; }
-.logo-list { margin-top: 20px; }
-.signature-name { text-decoration: underline; white-space: nowrap; display: inline-block; letter-spacing: -0.35px; }
-.signature-nta { display: block; }
-  </style>
- </head>
- <body>
-  <!-- =================================
-     HEADER
-================================= -->
-  <header class="topbar">
-   <a class="brand" href="index.html">
-    <img alt="SHP" class="brand-mark" src="Assets/logo.webp"/>
-    <span>
-     <b>
-      Pembuatan Surat Hak Pakai
-     </b>
-     <small>
-      Pramuka SMA Negeri 1 Lemahabang
-     </small>
-    </span>
-   </a>
-  </header>
-  <main class="shell">
-   <!-- =================================
-       HERO
-  ================================= -->
-   <section class="hero">
-    <div class="eyebrow">
-     PEMBUATAN DOKUMEN
-    </div>
-    <h1>
-     Surat
-     <br/>
-     <em>
-      Hak Pakai
-     </em>
-    </h1>
-    <p>
-     Isi data lalu buat surat siap cetak dalam format PDF.
-    </p>
-   </section>
-   <!-- =================================
-       FORM DAN PETUNJUK
-  ================================= -->
-   <section class="workspace">
-    <form class="panel form-panel" id="letterForm">
-     <div class="section-heading">
-      <span class="step">
-       01
-      </span>
-      <div>
-       <h2>
-        Identitas Surat Hak Pakai
-       </h2>
-       <p>
-        Lengkapi data yang akan dicantumkan.
-       </p>
-      </div>
-     </div>
-     <!-- PILIH LOGO -->
-     <label class="field-label" for="logoSelect">
-      Pilih logo / TKK
-     </label>
-     <select id="logoSelect" required="">
-      <option value="">
-       Belum ada logo
-      </option>
-     </select>
-     <div class="logo-preview" id="logoPreview">
-      <span>
-       Pratinjau logo
-      </span>
-     </div>
-     <!-- NAMA -->
-     <label class="field-label" for="personName">
-      Nama lengkap
-     </label>
-     <input id="personName" maxlength="150" placeholder="Contoh: Zafran Aqeel Azizi Agung" required="" type="text"/>
-     <!-- NTA -->
-     <label class="field-label" for="nta">
-      Nomor Tanda Anggota (NTA)
-     </label>
-     <input id="nta" maxlength="50" placeholder="Masukkan NTA" required="" type="text"/>
-     <!-- GUDEP -->
-     <label class="field-label" for="gudep">
-      Gugus Depan
-     </label>
-     <select id="gudep" required="">
-      <option value="">
-       -- Pilih Gugus Depan --
-      </option>
-      <option value="21.003">
-       21.003
-      </option>
-      <option value="21.004">
-       21.004
-      </option>
-     </select>
-     <!-- NAMA -->
-     <label class="field-label" for="penguji">
-      Nama lengkap Penguji
-     </label>
-     <input id="penguji" maxlength="150" placeholder="Contoh: Zafran Aqeel Azizi Agung" required="" type="text"/>
-     <!-- NTA -->
-     <label class="field-label" for="ntapenguji">
-      Nomor Tanda Anggota (NTA) Penguji
-     </label>
-     <input id="ntapenguji" maxlength="50" placeholder="Masukkan NTA" required="" type="text"/>
-     <!-- TANGGAL -->
-     <label class="field-label" for="letterDate">
-      Tanggal surat
-     </label>
-     <input id="letterDate" required="" type="date"/>
-     <div class="number-note">
-      <span class="dot">
-      </span>
-      Nomor surat dibuat otomatis saat surat diterbitkan.
-     </div>
-     <button class="button primary full" type="submit">
-      Lihat preview surat &rarr;
-     </button>
-    </form>
-    <!-- PANEL PETUNJUK -->
-    <aside class="panel guide-panel">
-     <div class="guide-icon">
-      ▤
-     </div>
-     <h3>
-      Alur pembuatan
-     </h3>
-     <ol>
-      <li>
-       <span>
-        1
-       </span>
-       Pilih logo yang tersedia.
-      </li>
-      <li>
-       <span>
-        2
-       </span>
-       Isi nama, NTA, dan tanggal.
-      </li>
-      <li>
-       <span>
-        3
-       </span>
-       Periksa tampilan surat.
-      </li>
-      <li>
-       <span>
-        4
-       </span>
-       Cetak atau simpan sebagai PDF.
-      </li>
-     </ol>
-    </aside>
-   </section>
-   <!-- =================================
-       PENGATURAN LOGO
-  ================================= -->
-   <section class="panel logo-manager" id="logoManager">
-    <h3>
-     Pengaturan Logo
-    </h3>
-    <div class="logo-list" id="logoList">
-    </div>
-   </section>
-   <!-- =================================
-       PREVIEW SURAT
-  ================================= -->
-   <section class="preview-section hidden" id="previewSection">
-    <div class="preview-toolbar">
-     <div>
-      <span class="eyebrow">
-       PRATINJAU
-      </span>
-      <h2>
-       Periksa surat sebelum dicetak
-      </h2>
-     </div>
-     <button class="button secondary" id="backButton" type="button">
-      &larr; Ubah data
-     </button>
-    </div>
-    <article class="paper" id="printArea">
-     <div class="paper-logo-wrap">
-      <img alt="Logo organisasi" class="paper-logo" id="paperLogo"/>
-     </div>
-     <h2>
-      SURAT HAK PAKAI
-     </h2>
-     <p class="paper-number" id="paperNumber">
-      Nomor: #########
-     </p>
-     <div class="paper-body">
-      <p>
-       Yang bertandatangan di bawah ini penguji
-          kecakapan khusus menyatakan bahwa:
-      </p>
-      <table class="identity-table">
-       <tr>
-        <td>
-         Nama
-        </td>
-        <td>
-         :
-        </td>
-        <td id="paperName">
-        </td>
-       </tr>
-       <tr>
-        <td>
-         NTA
-        </td>
-        <td>
-         :
-        </td>
-        <td id="paperNta">
-        </td>
-       </tr>
-       <tr>
-        <td>
-         Golongan
-        </td>
-        <td>
-         :
-        </td>
-        <td>
-         Penegak
-        </td>
-       </tr>
-       <tr>
-        <td>
-         Gugus Depan
-        </td>
-        <td>
-         :
-        </td>
-        <td id="paperGudep">
-        </td>
-       </tr>
-      </table>
-      <p>
-       Telah diuji dan lulus pada tanggal
-       <span id="paperDate">
-       </span>
-       dan berhak mengenakan Tanda Kecakapan Khusus (TKK)
-       <b id="paperTkk">
-       </b>
-       .
-      </p>
-     </div>
-     <div class="signature-grid">
-      <div>
-       <p>
-        Pembina,
-       </p>
-       <div class="signature-space">
-       </div>
-       <b class="signature-name" id="paperSignerName">
-       </b>
-       <b class="signature-nta" id="paperSignerNta">
-       </b>
-      </div>
-      <div>
-       <p>
-        Penguji,
-       </p>
-       <div class="signature-space">
-       </div>
-       <b class="signature-name" id="paperPengujiName">
-       </b>
-       <b class="signature-nta" id="paperPengujiNta">
-       </b>
-      </div>
-     </div>
-    </article>
-    <div class="preview-actions">
-     <button class="button primary" id="generateButton" type="button">
-      Cetak / Simpan PDF &nearrow;
-     </button>
-     <p>
-      Pilih tujuan
-      <b>
-       Save as PDF / Simpan sebagai PDF
-      </b>
-      pada dialog cetak.
-     </p>
-    </div>
-   </section>
-  </main>
-  <footer>
-   S H P &nbsp; G E N E R A T O R
-   <span>
-    Versi awal &middot; berjalan di browser
-   </span>
-  </footer>
-  <!-- ==========================================
-     JAVASCRIPT
-========================================== -->
-  <script>
-   /* =================================
-   1. PENYIMPANAN DATA
-================================= */
-
-// Nama penyimpanan di browser
-const LOGO_KEY = "shp_logos";
-const HISTORY_KEY = "shp_history";
-
-
-const SHPStore = {
-
-  // Mengambil daftar logo
-  getLogos() {
-    return JSON.parse(
-      localStorage.getItem(LOGO_KEY) || "[]"
-    );
-  },
-
-  // Menyimpan daftar logo
-  saveLogos(logos) {
-    localStorage.setItem(
-      LOGO_KEY,
-      JSON.stringify(logos)
-    );
-  },
-
-  // Mengambil riwayat surat
-  getHistory() {
-    return JSON.parse(
-      localStorage.getItem(HISTORY_KEY) || "[]"
-    );
-  },
-
-  // Menyimpan riwayat surat
-  addHistory(data) {
-    const history = this.getHistory();
-    history.push(data);
-
-    localStorage.setItem(
-      HISTORY_KEY,
-      JSON.stringify(history)
-    );
-  },
-
-  // Membuat nomor surat otomatis
-  makeNumber(date) {
-
-    const year = date.getFullYear();
-
-    const history = this.getHistory();
-
-    const thisYear = history.filter(
-      item => item.year === year
-    );
-
-    const sequence = String(
-      thisYear.length + 1
-    ).padStart(3, "0");
-
-    return sequence + "/SHP/PRAMUKA/" + year;
-
-  }
-
-};
-
-
-/* =================================
-   2. MENGAMBIL ELEMEN HTML
-================================= */
-
-const form = document.getElementById("letterForm");
-
-const logoSelect = document.getElementById("logoSelect");
-
-const logoPreview = document.getElementById("logoPreview");
-
-const previewSection = document.getElementById("previewSection");
-
-const dateInput = document.getElementById("letterDate");
-
-let currentData = null;
-
-
-/* =================================
-   3. TANGGAL OTOMATIS
-================================= */
-
-const now = new Date();
-
-dateInput.value =
-  now.getFullYear() + "-" +
-  String(now.getMonth() + 1).padStart(2, "0") + "-" +
-  String(now.getDate()).padStart(2, "0");
-
-
-/* =================================
-   4. DAFTAR LOGO DARI FOLDER ASSETS
-================================= */
-
-// Tambahkan pilihan logo di sini.
-// Nama file harus sama persis dengan file di folder Assets.
-const LOGO_OPTIONS = [
-  {
-    id: "p3k_purwa",
-    name: "P3K Tingkat Purwa",
-    file: "Assets/P3K Tingkat Purwa.webp"
-  },
-  {
-    id: "p3k_madya",
-    name: "P3K Tingkat Madya",
-    file: "Assets/P3K Tingkat Madya.webp"
-  },
-  {
-    id: "p3k_utama",
-    name: "P3K Tingkat Utama",
-    file: "Assets/P3K Tingkat Utama.webp"
-  }
-];
-
-function renderLogos() {
-  logoSelect.innerHTML = '<option value="">-- Pilih Logo --</option>';
-
-  LOGO_OPTIONS.forEach(logo => {
-    const option = document.createElement("option");
-    option.value = logo.id;
-    option.textContent = logo.name;
-    logoSelect.appendChild(option);
-  });
-
-  renderLogoList();
-}
-
-/* =================================
-   5. MENGAMBIL LOGO TERPILIH
-================================= */
-
-function selectedLogo() {
-  return LOGO_OPTIONS.find(logo => logo.id === logoSelect.value);
-}
-
-/* =================================
-   6. PREVIEW LOGO
-================================= */
-
-function updateLogoPreview() {
-  const logo = selectedLogo();
-  logoPreview.innerHTML = "";
-
-  if (!logo) {
-    logoPreview.textContent = "Pratinjau logo";
-    return;
-  }
-
-  const img = document.createElement("img");
-  img.src = logo.file;
-  img.alt = logo.name;
-  logoPreview.appendChild(img);
-}
-
-logoSelect.addEventListener("change", updateLogoPreview);
-
-/* =================================
-   7-8. DAFTAR LOGO YANG TERSEDIA
-================================= */
-
-function renderLogoList() {
-  const container = document.getElementById("logoList");
-  container.innerHTML = "";
-
-  LOGO_OPTIONS.forEach(logo => {
-    const item = document.createElement("div");
-    item.style.cssText =
-      "display:flex;align-items:center;gap:12px;" +
-      "padding:10px;border-bottom:1px solid #eee;";
-
-    const img = document.createElement("img");
-    img.src = logo.file;
-    img.alt = logo.name;
-    img.style.cssText = "width:45px;height:45px;object-fit:contain;";
-
-    const name = document.createElement("span");
-    name.textContent = logo.name;
-    name.style.flex = "1";
-
-    item.append(img, name);
-    container.appendChild(item);
-  });
-}
-
-
-/* =================================
-   9. PROSES FORM
-================================= */
-
-form.addEventListener("submit", event => {
-
-  event.preventDefault();
-
-  if (!form.reportValidity()) return;
-
-  const logo = selectedLogo();
-
-  if (!logo) {
-
-    alert("Silakan pilih logo terlebih dahulu.");
-
-    return;
-
-  }
-
-  // Mengambil data formulir
-  currentData = {
-
-    logo: logo,
-
-    name: document.getElementById("personName")
-      .value.trim(),
-
-    nta: document.getElementById("nta")
-      .value.trim(),
-
-    gudep: document.getElementById("gudep")
-      .value,
-
-    penguji: document.getElementById("penguji").value.trim(),
-    ntaPenguji: document.getElementById("ntapenguji").value.trim(),
-    date: dateInput.value
-  };
-
-  if (!currentData.name || !currentData.nta) {
-    return;
-  }
-
-  // Format tanggal Indonesia
-  const date = new Date(currentData.date + "T12:00:00");
-
-  const formattedDate = date.toLocaleDateString(
-    "id-ID",
-    {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f5f2; color: #3c1f12; }
+    button, input, select { font: inherit; }
+    .topbar { background: #3c1f12; color: white; padding: 16px 6%; display: flex; align-items: center; gap: 15px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; }
+    .brand-mark { width: 45px; height: 45px; object-fit: contain; }
+    .brand span { display: flex; flex-direction: column; gap: 4px; }
+    .brand small { font-size: 11px; opacity: .75; }
+    .shell { max-width: 1100px; margin: auto; padding: 45px 20px; }
+    .hero { margin-bottom: 30px; }
+    .eyebrow { font-size: 11px; letter-spacing: 3px; font-weight: bold; color: #744e3d; }
+    .hero h1 { font-size: 48px; line-height: 1.05; margin: 12px 0; }
+    .hero h1 em { color: #744e3d; }
+    .hero p { color: #718078; line-height: 1.6; }
+    .workspace { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
+    .panel { background: white; border: 1px solid #e2e9e4; border-radius: 14px; padding: 25px; }
+    .section-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 25px; }
+    .step { background: #e6f0e9; color: #276347; padding: 12px; border-radius: 8px; font-weight: bold; }
+    .section-heading h2 { font-size: 18px; margin: 0 0 5px; }
+    .section-heading p { margin: 0; font-size: 12px; color: #89948e; }
+    .field-label { display: block; font-weight: bold; font-size: 13px; margin: 18px 0 8px; }
+    input, select { width: 100%; padding: 12px; border: 1px solid #dce4de; border-radius: 7px; background: white; color: #263c32; outline: none; }
+    input:focus, select:focus { border-color: #367b5c; box-shadow: 0 0 0 3px #367b5c18; }
+    .logo-preview { margin-top: 12px; width: 100%; height: 145px; border: 1px dashed #cbd8ce; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: #98a49d; font-size: 13px; overflow: hidden; }
+    .logo-preview img { max-width: 90%; max-height: 125px; object-fit: contain; }
+    .button { padding: 12px 18px; border: none; border-radius: 7px; cursor: pointer; font-weight: bold; }
+    .button:disabled { opacity: .6; cursor: not-allowed; }
+    .primary { background: #3c1f12; color: white; }
+    .secondary { background: #e8eee9; color: #3c1f12; }
+    .full { width: 100%; margin-top: 23px; }
+    .number-note { margin-top: 18px; font-size: 12px; color: #7d8c82; }
+    .dot { display: inline-block; width: 7px; height: 7px; background: #3c1f12; border-radius: 50%; margin-right: 6px; }
+    .guide-panel { padding: 28px; }
+    .guide-icon { font-size: 30px; }
+    .guide-panel h3 { margin-top: 12px; }
+    .guide-panel ol { list-style: none; padding: 0; }
+    .guide-panel li { display: flex; gap: 12px; align-items: center; margin: 18px 0; font-size: 13px; color: #617268; }
+    .guide-panel li span { background: #e6f0e9; color: #3c1f12; padding: 8px 11px; border-radius: 50%; font-weight: bold; }
+    .hidden { display: none !important; }
+    .preview-section { margin-top: 45px; }
+    .preview-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; }
+    .preview-toolbar h2 { font-size: 20px; }
+    /* Pratinjau di layar */
+    .paper { background: white; color: black; width: 148mm; min-height: 210mm; margin: auto; padding: 12mm 14mm; box-shadow: 0 4px 20px #00000010; font-family: "Times New Roman", Times, serif; font-size: 10pt; }
+    .paper, .paper * { font-family: "Times New Roman", Times, serif; font-size: 10pt; }
+    .paper-logo-wrap { text-align: center; margin-bottom: 10px; }
+    .paper-logo { max-width: 80px; max-height: 80px; object-fit: contain; }
+    .paper h2 { text-align: center; font-size: 16pt; text-decoration: underline; margin: 5px 0 8px; }
+    .paper-number { text-align: center; margin: 0; }
+    .paper-body { margin-top: 25px; line-height: 1.5; }
+    .identity-table { border-collapse: collapse; margin: 12px 0; }
+    .identity-table td { padding: 3px 6px 3px 0; vertical-align: top; }
+    .identity-table td:first-child { min-width: 28mm; }
+    .paper-closing { margin-top: 15px; }
+    .signature-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; margin-top: 45px; text-align: center; align-items: start; }
+    .signature-space { height: 55px; }
+    .signature-name { text-decoration: underline; white-space: normal; overflow-wrap: anywhere; display: inline-block; }
+    .signature-nta { display: block; }
+    .preview-actions { text-align: center; margin: 25px 0; }
+    .preview-actions p { color: #78857d; font-size: 12px; }
+    footer { background: #3c1f12; color: white; padding: 22px 6%; font-size: 11px; letter-spacing: 2px; display: flex; justify-content: space-between; gap: 15px; }
+    footer a { color: white; text-decoration: none; font-weight: bold; }
+    footer span { letter-spacing: 0; opacity: .7; }
+    @media (max-width: 750px) {
+      .workspace { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 38px; }
+      .paper { width: 100%; min-height: auto; padding: 30px 20px; }
+      .signature-grid { gap: 20px; }
+      .topbar { padding: 14px 4%; }
     }
-  );
+    /* ==========================================
+      CETAK: SATU LEMBAR A5, TANPA WATERMARK
+    ========================================== */
+    @page { size: A5 portrait; margin: 0; }
+    @media print {
+      html, body { width: 148mm !important; height: 210mm !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea { position: absolute !important; left: 0 !important; top: 0 !important; width: 148mm !important; height: 210mm !important; min-height: 0 !important; max-width: none !important; margin: 0 !important; padding: 12mm 14mm !important; box-sizing: border-box !important; overflow: hidden !important; box-shadow: none !important; background: #fff !important; color: #000 !important; page-break-before: avoid !important; page-break-after: avoid !important; break-before: avoid !important; break-after: avoid !important; }
+      #printArea, #printArea * { font-family: "Times New Roman", Times, serif !important; font-size: 10pt !important; }
+      #printArea .paper-logo-wrap { margin-bottom: 8px !important; }
+      #printArea .paper-logo { max-width: 75px !important; max-height: 75px !important; }
+      #printArea h2 { margin: 4px 0 7px !important; }
+      #printArea .paper-body { margin-top: 20px !important; line-height: 1.45 !important; }
+      #printArea .identity-table { margin: 10px 0 !important; }
+      #printArea .identity-table td { padding: 2px 5px 2px 0 !important; }
+      #printArea .signature-grid { margin-top: 38px !important; gap: 12px !important; }
+      #printArea .signature-space { height: 48px !important; }
+      header, footer, .hero, .workspace, .preview-toolbar, .preview-actions { display: none !important; }
+    }
+  </style>
+</head>
 
-  // Memasukkan data ke surat
-  document.getElementById("paperLogo").src =
-    logo.file;
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img alt="Logo Pramuka" class="brand-mark" src="Assets/00.webp">
+      <span>
+        <b>Pembuatan Surat Hak Pakai</b>
+        <small>Pramuka SMA Negeri 1 Lemahabang</small>
+      </span>
+    </a>
+  </header>
 
-  document.getElementById("paperName").textContent =
-    currentData.name;
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">PEMBUATAN DOKUMEN</div>
+      <h1>Surat Hak Pakai</h1>
+      <p>Isi data lalu buat surat siap cetak dalam format PDF.</p>
+    </section>
 
-  document.getElementById("paperNta").textContent =
-    currentData.nta;
+    <section class="workspace">
+      <form class="panel form-panel" id="letterForm">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <div>
+            <h2>Identitas Surat Hak Pakai</h2>
+            <p>Lengkapi data yang akan dicantumkan.</p>
+          </div>
+        </div>
 
-  document.getElementById("paperGudep").textContent =
-    currentData.gudep || "-";
+        <label class="field-label" for="logoSelect">Pilih TKK</label>
+        <select id="logoSelect" required>
+          <option value="">-- Pilih TKK --</option>
+        </select>
 
-  document.getElementById("paperDate").textContent =
-    formattedDate;
+        <div class="logo-preview" id="logoPreview">
+          <span>Pratinjau logo</span>
+        </div>
 
-  // Nama TKK otomatis dari nama logo
-  document.getElementById("paperTkk").textContent =
-    logo.name;
+        <label class="field-label" for="personName">Nama lengkap</label>
+        <input id="personName" maxlength="150" placeholder="Contoh: Zafran Aqeel Azizi Agung" required>
 
-  // Menentukan nama pembina berdasarkan Gugus Depan
-  const namaPembina = currentData.gudep === "21.003"
-      ? "Muhammad Reza Ramadhan, S.Pd."
-      : "Agselia Munggaran, S.Pd.";
+        <label class="field-label" for="nta">Nomor Tanda Anggota (NTA)</label>
+        <input id="nta" maxlength="50" placeholder="Masukkan NTA" required>
 
-  const ntaPembina = currentData.gudep === "21.003"
-      ? "-"
-      : "09.09.21.080889.0001";
+        <label class="field-label" for="gudep">Gugus Depan</label>
+        <select id="gudep" required>
+          <option value="">-- Pilih Gugus Depan --</option>
+          <option value="21.003">21.003</option>
+          <option value="21.004">21.004</option>
+        </select>
 
-  // Memasukkan nama pembina ke surat
-  document.getElementById("paperSignerName").textContent =
-      namaPembina;
-  document.getElementById("paperSignerNta").textContent =
-      ntaPembina;
-  document.getElementById("paperPengujiName").textContent =
-      document.getElementById("penguji").value.trim() || "(................................)";
-  document.getElementById("paperPengujiNta").textContent =
-      document.getElementById("ntapenguji").value.trim() || "-";
+        <label class="field-label" for="penguji">Nama lengkap Penguji</label>
+        <input id="penguji" maxlength="150" placeholder="Masukkan nama penguji" required>
 
-  // Nomor belum diterbitkan
-  document.getElementById("paperNumber").textContent =
-    "Nomor: #########";
+        <label class="field-label" for="ntapenguji">Nomor Tanda Anggota (NTA) Penguji</label>
+        <input id="ntapenguji" maxlength="50" placeholder="Masukkan NTA penguji" required>
 
-  // Tampilkan preview
-  previewSection.classList.remove("hidden");
+        <label class="field-label" for="letterDate">Tanggal surat</label>
+        <input id="letterDate" required type="date">
 
-  previewSection.scrollIntoView({
-    behavior: "smooth"
-  });
+        <div class="number-note">
+          <span class="dot"></span>
+          Nomor surat dibuat otomatis saat surat diterbitkan.
+        </div>
 
-});
+        <button class="button primary full" type="submit">Lihat preview surat →</button>
+      </form>
 
+      <aside class="panel guide-panel">
+        <div class="guide-icon">▤</div>
+        <h3>Alur pembuatan</h3>
+        <ol>
+          <li><span>1</span>Pilih TKK yang tersedia.</li>
+          <li><span>2</span>Isi nama, NTA, dan tanggal.</li>
+          <li><span>3</span>Periksa tampilan surat.</li>
+          <li><span>4</span>Cetak atau simpan sebagai PDF.</li>
+        </ol>
+      </aside>
+    </section>
 
-/* =================================
-   10. TOMBOL UBAH DATA
-================================= */
+    <section class="preview-section hidden" id="previewSection">
+      <div class="preview-toolbar">
+        <div>
+          <span class="eyebrow">PRATINJAU</span>
+          <h2>Periksa surat sebelum dicetak</h2>
+        </div>
+        <button class="button secondary" id="backButton" type="button">← Ubah data</button>
+      </div>
 
-document.getElementById("backButton")
-.addEventListener("click", () => {
+      <article class="paper" id="printArea">
+        <div class="paper-logo-wrap">
+          <img alt="Logo TKK" class="paper-logo" id="paperLogo">
+        </div>
 
-  previewSection.classList.add("hidden");
+        <h2>SURAT HAK PAKAI</h2>
+        <p class="paper-number" id="paperNumber">Nomor: #########</p>
 
-  form.scrollIntoView({
-    behavior: "smooth"
-  });
+        <div class="paper-body">
+          <p>Yang bertandatangan di bawah ini penguji kecakapan khusus menyatakan bahwa:</p>
 
-});
+          <table class="identity-table">
+            <tr><td>Nama</td><td>:</td><td id="paperName"></td></tr>
+            <tr><td>NTA</td><td>:</td><td id="paperNta"></td></tr>
+            <tr><td>Golongan</td><td>:</td><td>Penegak</td></tr>
+            <tr><td>Gugus Depan</td><td>:</td><td id="paperGudep"></td></tr>
+          </table>
 
+          <p>
+            Telah diuji dan lulus pada tanggal
+            <span id="paperDate"></span>
+            dan berhak mengenakan Tanda Kecakapan Khusus (TKK)
+            <b id="paperTkk"></b>.
+          </p>
+        </div>
 
-/* =================================
-   11. CETAK / TERBITKAN SURAT
-================================= */
+        <div class="signature-grid">
+          <div>
+            <p>Pembina,</p>
+            <div class="signature-space"></div>
+            <b class="signature-name" id="paperSignerName"></b>
+            <b class="signature-nta" id="paperSignerNta"></b>
+          </div>
+          <div>
+            <p>Penguji,</p>
+            <div class="signature-space"></div>
+            <b class="signature-name" id="paperPengujiName"></b>
+            <b class="signature-nta" id="paperPengujiNta"></b>
+          </div>
+        </div>
+      </article>
 
-document.getElementById("generateButton")
-.addEventListener("click", () => {
+      <div class="preview-actions">
+        <button class="button primary" id="generateButton" type="button">Cetak / Simpan PDF ↗</button>
+        <p>Pada dialog cetak, pilih <b>Save as PDF / Simpan sebagai PDF</b>.</p>
+      </div>
+    </section>
+  </main>
 
-  if (!currentData) return;
+  <footer>
+    <p>Dikembangkan oleh: <a href="zafranaqeel.github.io" target="_blank">Zafran Aqeel Azizi Agung</a></p>
+  </footer>
 
-  const button = document.getElementById("generateButton");
+  <script>
+    /* =================================
+       1. DAFTAR TKK
+       Urutan mengikuti daftar yang diberikan.
+    ================================= */
+    const LOGO_OPTIONS = [
+      { id: "pengamat_purwa", name: "Pengamat Tingkat Purwa", file: "Assets/Pengamat Tingkat Purwa.webp" },
+      { id: "pengamat_madya", name: "Pengamat Tingkat Madya", file: "Assets/Pengamat Tingkat Madya.webp" },
+      { id: "pengamat_utama", name: "Pengamat Tingkat Utama", file: "Assets/Pengamat Tingkat Utama.webp" },
+      { id: "penyelidik_purwa", name: "Penyelidik Tingkat Purwa", file: "Assets/Penyelidik Tingkat Purwa.webp" },
+      { id: "penyelidik_madya", name: "Penyelidik Tingkat Madya", file: "Assets/Penyelidik Tingkat Madya.webp" },
+      { id: "penyelidik_utama", name: "Penyelidik Tingkat Utama", file: "Assets/Penyelidik Tingkat Utama.webp" },
+      { id: "perenang_purwa", name: "Perenang Tingkat Purwa", file: "Assets/Perenang Tingkat Purwa.webp" },
+      { id: "perenang_madya", name: "Perenang Tingkat Madya", file: "Assets/Perenang Tingkat Madya.webp" },
+      { id: "perenang_utama", name: "Perenang Tingkat Utama", file: "Assets/Perenang Tingkat Utama.webp" },
+      { id: "pencak_silat_purwa", name: "Pencak Silat Tingkat Purwa", file: "Assets/Pencak Silat Tingkat Purwa.webp" },
+      { id: "pencak_silat_madya", name: "Pencak Silat Tingkat Madya", file: "Assets/Pencak Silat Tingkat Madya.webp" },
+      { id: "pencak_silat_utama", name: "Pencak Silat Tingkat Utama", file: "Assets/Pencak Silat Tingkat Utama.webp" },
+      { id: "juru_kebun_purwa", name: "Juru Kebun Tingkat Purwa", file: "Assets/Juru Kebun Tingkat Purwa.webp" },
+      { id: "juru_kebun_madya", name: "Juru Kebun Tingkat Madya", file: "Assets/Juru Kebun Tingkat Madya.webp" },
+      { id: "juru_kebun_utama", name: "Juru Kebun Tingkat Utama", file: "Assets/Juru Kebun Tingkat Utama.webp" },
+      { id: "juru_anyam_purwa", name: "Juru Anyam Tingkat Purwa", file: "Assets/Juru Anyam Tingkat Purwa.webp" },
+      { id: "juru_anyam_madya", name: "Juru Anyam Tingkat Madya", file: "Assets/Juru Anyam Tingkat Madya.webp" },
+      { id: "juru_anyam_utama", name: "Juru Anyam Tingkat Utama", file: "Assets/Juru Anyam Tingkat Utama.webp" },
+      { id: "juru_potret_purwa", name: "Juru Potret Tingkat Purwa", file: "Assets/Juru Potret Tingkat Purwa.webp" },
+      { id: "juru_potret_madya", name: "Juru Potret Tingkat Madya", file: "Assets/Juru Potret Tingkat Madya.webp" },
+      { id: "juru_potret_utama", name: "Juru Potret Tingkat Utama", file: "Assets/Juru Potret Tingkat Utama.webp" },
+      { id: "pengumpul_perangko_purwa", name: "Pengumpul Perangko Tingkat Purwa", file: "Assets/Pengumpul Perangko Tingkat Purwa.webp" },
+      { id: "pengumpul_perangko_madya", name: "Pengumpul Perangko Tingkat Madya", file: "Assets/Pengumpul Perangko Tingkat Madya.webp" },
+      { id: "pengumpul_perangko_utama", name: "Pengumpul Perangko Tingkat Utama", file: "Assets/Pengumpul Perangko Tingkat Utama.webp" },
+      { id: "peternak_ayam_purwa", name: "Peternak Ayam Tingkat Purwa", file: "Assets/Peternak Ayam Tingkat Purwa.webp" },
+      { id: "peternak_ayam_madya", name: "Peternak Ayam Tingkat Madya", file: "Assets/Peternak Ayam Tingkat Madya.webp" },
+      { id: "peternak_ayam_utama", name: "Peternak Ayam Tingkat Utama", file: "Assets/Peternak Ayam Tingkat Utama.webp" },
+      { id: "pengumpul_tanaman_hidup_purwa", name: "Pengumpul Tanaman Hidup Tingkat Purwa", file: "Assets/Pengumpul Tanaman Hidup Tingkat Purwa.webp" },
+      { id: "pengumpul_tanaman_hidup_madya", name: "Pengumpul Tanaman Hidup Tingkat Madya", file: "Assets/Pengumpul Tanaman Hidup Tingkat Madya.webp" },
+      { id: "pengumpul_tanaman_hidup_utama", name: "Pengumpul Tanaman Hidup Tingkat Utama", file: "Assets/Pengumpul Tanaman Hidup Tingkat Utama.webp" },
+      { id: "juru_semboyan_purwa", name: "Juru Semboyan Tingkat Purwa", file: "Assets/Juru Semboyan Tingkat Purwa.webp" },
+      { id: "juru_semboyan_madya", name: "Juru Semboyan Tingkat Madya", file: "Assets/Juru Semboyan Tingkat Madya.webp" },
+      { id: "juru_semboyan_utama", name: "Juru Semboyan Tingkat Utama", file: "Assets/Juru Semboyan Tingkat Utama.webp" },
+      { id: "berkemah_purwa", name: "Berkemah Tingkat Purwa", file: "Assets/Berkemah Tingkat Purwa.webp" },
+      { id: "berkemah_madya", name: "Berkemah Tingkat Madya", file: "Assets/Berkemah Tingkat Madya.webp" },
+      { id: "berkemah_utama", name: "Berkemah Tingkat Utama", file: "Assets/Berkemah Tingkat Utama.webp" },
+      { id: "juru_masak_purwa", name: "Juru Masak Tingkat Purwa", file: "Assets/Juru Masak Tingkat Purwa.webp" },
+      { id: "juru_masak_madya", name: "Juru Masak Tingkat Madya", file: "Assets/Juru Masak Tingkat Madya.webp" },
+      { id: "juru_masak_utama", name: "Juru Masak Tingkat Utama", file: "Assets/Juru Masak Tingkat Utama.webp" },
+      { id: "juru_peta_purwa", name: "Juru Peta Tingkat Purwa", file: "Assets/Juru Peta Tingkat Purwa.webp" },
+      { id: "juru_peta_madya", name: "Juru Peta Tingkat Madya", file: "Assets/Juru Peta Tingkat Madya.webp" },
+      { id: "juru_peta_utama", name: "Juru Peta Tingkat Utama", file: "Assets/Juru Peta Tingkat Utama.webp" },
+      { id: "pengendara_sepeda_purwa", name: "Pengendara Sepeda Tingkat Purwa", file: "Assets/Pengendara Sepeda Tingkat Purwa.webp" },
+      { id: "pengendara_sepeda_madya", name: "Pengendara Sepeda Tingkat Madya", file: "Assets/Pengendara Sepeda Tingkat Madya.webp" },
+      { id: "pengendara_sepeda_utama", name: "Pengendara Sepeda Tingkat Utama", file: "Assets/Pengendara Sepeda Tingkat Utama.webp" },
+      { id: "juru_isyarat_bendera_purwa", name: "Juru Isyarat Bendera Tingkat Purwa", file: "Assets/Juru Isyarat Bendera Tingkat Purwa.webp" },
+      { id: "juru_isyarat_bendera_madya", name: "Juru Isyarat Bendera Tingkat Madya", file: "Assets/Juru Isyarat Bendera Tingkat Madya.webp" },
+      { id: "juru_isyarat_bendera_utama", name: "Juru Isyarat Bendera Tingkat Utama", file: "Assets/Juru Isyarat Bendera Tingkat Utama.webp" },
+      { id: "penjelajah_purwa", name: "Penjelajah Tingkat Purwa", file: "Assets/Penjelajah Tingkat Purwa.webp" },
+      { id: "penjelajah_madya", name: "Penjelajah Tingkat Madya", file: "Assets/Penjelajah Tingkat Madya.webp" },
+      { id: "penjelajah_utama", name: "Penjelajah Tingkat Utama", file: "Assets/Penjelajah Tingkat Utama.webp" },
+      { id: "pengembara_purwa", name: "Pengembara Tingkat Purwa", file: "Assets/Pengembara Tingkat Purwa.webp" },
+      { id: "pengembara_madya", name: "Pengembara Tingkat Madya", file: "Assets/Pengembara Tingkat Madya.webp" },
+      { id: "pengembara_utama", name: "Pengembara Tingkat Utama", file: "Assets/Pengembara Tingkat Utama.webp" },
+      { id: "penjahit_purwa", name: "Penjahit Tingkat Purwa", file: "Assets/Penjahit Tingkat Purwa.webp" },
+      { id: "penjahit_madya", name: "Penjahit Tingkat Madya", file: "Assets/Penjahit Tingkat Madya.webp" },
+      { id: "penjahit_utama", name: "Penjahit Tingkat Utama", file: "Assets/Penjahit Tingkat Utama.webp" },
+      { id: "pemadam_kebakaran_purwa", name: "Pemadam Kebakaran Tingkat Purwa", file: "Assets/Pemadam Kebakaran Tingkat Purwa.webp" },
+      { id: "pemadam_kebakaran_madya", name: "Pemadam Kebakaran Tingkat Madya", file: "Assets/Pemadam Kebakaran Tingkat Madya.webp" },
+      { id: "pemadam_kebakaran_utama", name: "Pemadam Kebakaran Tingkat Utama", file: "Assets/Pemadam Kebakaran Tingkat Utama.webp" },
+      { id: "pengaman_lalu_lintas_purwa", name: "Pengaman Lalu Lintas Tingkat Purwa", file: "Assets/Pengaman Lalu Lintas Tingkat Purwa.webp" },
+      { id: "pengaman_lalu_lintas_madya", name: "Pengaman Lalu Lintas Tingkat Madya", file: "Assets/Pengaman Lalu Lintas Tingkat Madya.webp" },
+      { id: "pengaman_lalu_lintas_utama", name: "Pengaman Lalu Lintas Tingkat Utama", file: "Assets/Pengaman Lalu Lintas Tingkat Utama.webp" },
+      { id: "korespondensi_purwa", name: "Korespondensi Tingkat Purwa", file: "Assets/Korespondensi Tingkat Purwa.webp" },
+      { id: "korespondensi_madya", name: "Korespondensi Tingkat Madya", file: "Assets/Korespondensi Tingkat Madya.webp" },
+      { id: "korespondensi_utama", name: "Korespondensi Tingkat Utama", file: "Assets/Korespondensi Tingkat Utama.webp" },
+      { id: "pppk_purwa", name: "PPPK Tingkat Purwa", file: "Assets/PPPK Tingkat Purwa.webp" },
+      { id: "pppk_madya", name: "PPPK Tingkat Madya", file: "Assets/PPPK Tingkat Madya.webp" },
+      { id: "pppk_utama", name: "PPPK Tingkat Utama", file: "Assets/PPPK Tingkat Utama.webp" },
+      { id: "pengaman_kampung_purwa", name: "Pengaman Kampung Tingkat Purwa", file: "Assets/Pengaman Kampung Tingkat Purwa.webp" },
+      { id: "pengaman_kampung_madya", name: "Pengaman Kampung Tingkat Madya", file: "Assets/Pengaman Kampung Tingkat Madya.webp" },
+      { id: "pengaman_kampung_utama", name: "Pengaman Kampung Tingkat Utama", file: "Assets/Pengaman Kampung Tingkat Utama.webp" }
+    ];
 
-  // Mencegah klik ganda
-  if (button.disabled) return;
+    /* =================================
+       2. AMBIL ELEMEN HTML
+    ================================= */
+    const form = document.getElementById("letterForm");
+    const logoSelect = document.getElementById("logoSelect");
+    const logoPreview = document.getElementById("logoPreview");
+    const previewSection = document.getElementById("previewSection");
+    const dateInput = document.getElementById("letterDate");
 
-  const issuedAt = new Date();
+    let currentData = null;
 
-  const number = SHPStore.makeNumber(issuedAt);
+    /* =================================
+       3. ISI TANGGAL HARI INI
+    ================================= */
+    const today = new Date();
+    dateInput.value =
+      today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0") + "-" +
+      String(today.getDate()).padStart(2, "0");
 
-  // Menampilkan nomor surat
-  document.getElementById("paperNumber").textContent =
-    "Nomor: 32/" + currentData.gudep + "-C";
+    /* =================================
+       4. TAMPILKAN PILIHAN TKK
+    ================================= */
+    function renderLogos() {
+      LOGO_OPTIONS.forEach(logo => {
+        const option = document.createElement("option");
+        option.value = logo.id;
+        option.textContent = logo.name;
+        logoSelect.appendChild(option);
+      });
+    }
 
-  // Simpan riwayat
-  SHPStore.addHistory({
+    function selectedLogo() {
+      return LOGO_OPTIONS.find(logo => logo.id === logoSelect.value);
+    }
 
-    number: number,
+    /* =================================
+       5. PREVIEW LOGO
+    ================================= */
+    function updateLogoPreview() {
+      const logo = selectedLogo();
+      logoPreview.innerHTML = "";
 
-    year: issuedAt.getFullYear(),
+      if (!logo) {
+        logoPreview.textContent = "Pratinjau logo";
+        return;
+      }
 
-    name: currentData.name,
+      const img = document.createElement("img");
+      img.src = logo.file;
+      img.alt = logo.name;
 
-    nta: currentData.nta,
-    penguji: currentData.penguji,
-    ntaPenguji: currentData.ntaPenguji,
-    gudep: currentData.gudep,
+      img.onerror = () => {
+        logoPreview.textContent = "File logo tidak ditemukan: " + logo.file;
+      };
 
-    date: currentData.date,
+      logoPreview.appendChild(img);
+    }
 
-    logoName: currentData.logo.name,
+    logoSelect.addEventListener("change", updateLogoPreview);
 
-    createdAt: issuedAt.toISOString()
+    /* =================================
+       6. PROSES FORM DAN BUAT PREVIEW
+    ================================= */
+    form.addEventListener("submit", event => {
+      event.preventDefault();
 
-  });
+      if (!form.reportValidity()) return;
 
-  button.disabled = true;
+      const logo = selectedLogo();
 
-  button.textContent = "Membuka dialog cetak...";
+      if (!logo) {
+        alert("Silakan pilih TKK terlebih dahulu.");
+        return;
+      }
 
-  // Beri waktu browser memperbarui tampilan nomor
-  requestAnimationFrame(() => {
+      currentData = {
+        logo: logo,
+        name: document.getElementById("personName").value.trim(),
+        nta: document.getElementById("nta").value.trim(),
+        gudep: document.getElementById("gudep").value,
+        penguji: document.getElementById("penguji").value.trim(),
+        ntaPenguji: document.getElementById("ntapenguji").value.trim(),
+        date: dateInput.value
+      };
 
-    window.print();
+      const date = new Date(currentData.date + "T12:00:00");
+      const formattedDate = date.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
 
-    button.disabled = false;
+      document.getElementById("paperLogo").src = logo.file;
+      document.getElementById("paperName").textContent = currentData.name;
+      document.getElementById("paperNta").textContent = currentData.nta;
+      document.getElementById("paperGudep").textContent = currentData.gudep;
+      document.getElementById("paperDate").textContent = formattedDate;
+      document.getElementById("paperTkk").textContent = logo.name;
 
-    button.textContent = "Cetak / Simpan PDF ↗";
+      /* Nama pembina mengikuti Gugus Depan */
+      const namaPembina = currentData.gudep === "21.003"
+        ? "Muhammad Reza Ramadhan, S.Pd."
+        : "Agselia Munggaran, S.Pd.";
 
-  });
+      const ntaPembina = currentData.gudep === "21.003"
+        ? "NTA -"
+        : "NTA 09.09.21.080889.0001";
 
-});
+      document.getElementById("paperSignerName").textContent = namaPembina;
+      document.getElementById("paperSignerNta").textContent = ntaPembina;
+      document.getElementById("paperPengujiName").textContent = currentData.penguji;
+      document.getElementById("paperPengujiNta").textContent = "NTA " + currentData.ntaPenguji;
 
+      /* Nomor surat sesuai format yang digunakan */
+      const nomorSurat = currentData.gudep === "21.003"
+        ? "19/21.003-C"
+        : "20/21.004-C";
 
-/* =================================
-   12. JALANKAN APLIKASI
-================================= */
+      document.getElementById("paperNumber").textContent =
+        "Nomor: " + nomorSurat;
 
-renderLogos();
+      previewSection.classList.remove("hidden");
+      previewSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* =================================
+       7. TOMBOL UBAH DATA
+    ================================= */
+    document.getElementById("backButton").addEventListener("click", () => {
+      previewSection.classList.add("hidden");
+      form.scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* =================================
+       8. CETAK / SIMPAN PDF
+    ================================= */
+    document.getElementById("generateButton").addEventListener("click", () => {
+      if (!currentData) return;
+
+      const logoImg = document.getElementById("paperLogo");
+      const button = document.getElementById("generateButton");
+
+      if (!logoImg.complete) {
+        logoImg.onload = () => window.print();
+        logoImg.onerror = () => {
+          alert("Logo tidak dapat dimuat. Periksa nama file di folder Assets.");
+        };
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Menyiapkan cetakan...";
+
+      window.addEventListener("afterprint", () => {
+        button.disabled = false;
+        button.textContent = "Cetak / Simpan PDF ↗";
+      }, { once: true });
+
+      window.print();
+
+      /* Fallback jika event afterprint tidak terpanggil */
+      setTimeout(() => {
+        button.disabled = false;
+        button.textContent = "Cetak / Simpan PDF ↗";
+      }, 1500);
+    });
+
+    /* =================================
+       9. JALANKAN APLIKASI
+    ================================= */
+    renderLogos();
   </script>
- </body>
+</body>
 </html>
